@@ -216,7 +216,7 @@
     els.resultHeadline.textContent = "Umwandlung fertig";
     els.resultSource.textContent = name + " · " + st.source + " · Wii-Slot " + st.slot;
     els.clearedBadge.hidden = !st.cleared;
-    els.statWorlds.textContent = fmtInt(st.worldsCompleted) + (st.worldsCompleted === 1 ? " Level" : " Level");
+    els.statWorlds.textContent = fmtInt(st.worldsCompleted) + " Level";
     els.statMirror.textContent = st.mirroredCompleted > 0
       ? fmtInt(st.mirroredCompleted) + " Level im Spiegel"
       : "Spiegelmodus noch offen";
@@ -225,7 +225,7 @@
     els.statKong.textContent = fmtInt(st.kongDone) + " Level";
     els.statAll.textContent = fmtInt(st.allDone) + " Level";
     els.statExtras.textContent = fmtInt(st.extras) + " / 81";
-    els.fileMeta.textContent = fmtInt(st.size).replace(/\./g, ".") + " Byte · HD v2 · Switch";
+    els.fileMeta.textContent = fmtInt(st.size) + " Byte · HD v2 · Switch";
     els.hashShort.textContent = hash.slice(0, 10) + "…";
     els.hashShort.title = "SHA-256: " + hash;
     setView("result");

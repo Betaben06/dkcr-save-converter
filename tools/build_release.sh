@@ -20,11 +20,11 @@ trap 'rm -rf "$STAGE"' EXIT
 rm -rf dist
 mkdir -p dist
 cp "app/target/release/${EXE}" "dist/${EXE}"
-cp "app/target/release/${EXE}" LICENSE README.md SECURITY.md "$STAGE/"
+cp "app/target/release/${EXE}" LICENSE NOTICE.md README.md SECURITY.md "$STAGE/"
 cp -r docs "$STAGE/"
 
 if command -v zip >/dev/null 2>&1; then
-  (cd "$STAGE" && zip -q -r -9 "${ROOT}/dist/${ZIP}" "${EXE}" LICENSE README.md SECURITY.md docs)
+  (cd "$STAGE" && zip -q -r -9 "${ROOT}/dist/${ZIP}" "${EXE}" LICENSE NOTICE.md README.md SECURITY.md docs)
 else
   # Windows hat oft kein zip: Python zipfile nutzt immer Vorwärtsschrägstriche.
   if command -v py >/dev/null 2>&1; then PY=(py -3); else PY=("$(command -v python3 || command -v python)"); fi

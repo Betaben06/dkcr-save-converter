@@ -29,6 +29,10 @@ const GITHUB_URL: &str = "https://github.com/Betaben06/dkcr-save-converter";
 const MAX_INPUT_BYTES: u64 = 4 * 1024 * 1024;
 const HD_V2_SIZE: usize = 7603;
 const STORAGE_MAGIC: &[u8; 4] = b"DHKD";
+const DEFAULT_INNER_WIDTH: f64 = 1180.0;
+const DEFAULT_INNER_HEIGHT: f64 = 820.0;
+const MIN_INNER_WIDTH: f64 = 620.0;
+const MIN_INNER_HEIGHT: f64 = 520.0;
 
 // ---------------------------------------------------------------------------
 // Eingebettete Oberfläche (keine Dateien neben der Exe nötig)
@@ -343,10 +347,18 @@ impl ApplicationHandler<UserEvent> for App {
         }
 
         let icon = Icon::from_rgba(ICON_RGBA.to_vec(), 256, 256).ok();
+        let mut inner_size = LogicalSize::new(DEFAULT_INNER_WIDTH, DEFAULT_INNER_HEIGHT);
+        if let Some(monitor) = event_loop
+            .primary_monitor()
+            .or_else(|| event_loop.available_monitors().next())
+        {
+            let logical = monitor.size().to_logical::<f64>(monitor.scale_factor());
+            inner_size = initial_inner_size(logical);
+        }
         let attributes = Window::default_attributes()
             .with_title(APP_TITLE)
-            .with_inner_size(LogicalSize::new(1180.0, 820.0))
-            .with_min_inner_size(LogicalSize::new(620.0, 520.0))
+            .with_inner_size(inner_size)
+            .with_min_inner_size(LogicalSize::new(MIN_INNER_WIDTH, MIN_INNER_HEIGHT))
             .with_resizable(true)
             .with_window_icon(icon)
             .with_theme(Some(winit::window::Theme::Dark));
@@ -500,6 +512,14 @@ fn read_input_file(path: &Path) -> Result<FilePayload, String> {
     })
 }
 
+/// Startgroesse: hoechstens 1180 x 820, auf kleineren oder stark skalierten
+/// Bildschirmen aber so, dass Fensterrahmen und Taskleiste Platz haben.
+fn initial_inner_size(screen: LogicalSize<f64>) -> LogicalSize<f64> {
+    let width = (screen.width - 80.0).clamp(MIN_INNER_WIDTH, DEFAULT_INNER_WIDTH);
+    let height = (screen.height - 140.0).clamp(MIN_INNER_HEIGHT, DEFAULT_INNER_HEIGHT);
+    LogicalSize::new(width, height)
+}
+
 fn webview_data_dir() -> Option<PathBuf> {
     let base = std::env::var_os("LOCALAPPDATA")
         .map(PathBuf::from)
@@ -531,5 +551,35 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
     let mut app = App::new(proxy, file_arg());
     event_loop.run_app(&mut app)?;
     Ok(())
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn startgroesse_bleibt_auf_grossen_screens_standard() {
+        let s = initial_inner_size(LogicalSize::new(1920.0, 1200.0));
+        assert_eq!((s.width, s.height), (1180.0, 820.0));
+    }
+
+    #[test]
+    fn startgroesse_passt_auf_1366x768() {
+        let s = initial_inner_size(LogicalSize::new(1366.0, 768.0));
+        assert_eq!((s.width, s.height), (1180.0, 628.0));
+    }
+
+    #[test]
+    fn startgroesse_passt_bei_150_prozent_auf_1080p() {
+        // 1920 x 1080 bei 150 % = 1280 x 720 logische Pixel
+        let s = initial_inner_size(LogicalSize::new(1280.0, 720.0));
+        assert_eq!((s.width, s.height), (1180.0, 580.0));
+    }
+
+    #[test]
+    fn startgroesse_faellt_nicht_unter_das_minimum() {
+        let s = initial_inner_size(LogicalSize::new(700.0, 600.0));
+        assert_eq!((s.width, s.height), (620.0, 520.0));
+    }
 }
 

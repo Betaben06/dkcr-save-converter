@@ -13,7 +13,7 @@ Kommandozeile (auch 3DS → HD) und eine Offline-HTML-Version.
 
 - **Release:** [v1.0.0 auf GitHub](https://github.com/Betaben06/dkcr-save-converter/releases/latest)
 - **Dateien:** `DKCR-Save-Konverter.exe` (portabel, ca. 1,3 MB) und
-  `DKCR-Save-Konverter-v1.0.0-win64.zip` (Exe, README, LICENSE, SECURITY, Screenshots)
+  `DKCR-Save-Konverter-v1.0.0-win64.zip` (Exe, README, LICENSE, NOTICE, SECURITY, Screenshots)
 - **System:** Windows 10/11 (64 Bit) mit **Microsoft Edge WebView2 Runtime**
   (auf Windows 11 und den meisten Windows-10-PCs schon vorhanden; die App nutzt den
   System-Runtime, sie bringt keinen eigenen Browser mit)
@@ -61,7 +61,9 @@ Spielstände, sie schreibt nur die neue Datei an den Ort aus dem Speichern-Dialo
 | Vollbild beenden | `Esc` |
 
 Das Fenster startet mit 1180 × 820 Pixeln, ist frei skalierbar (ab 620 × 520) und
-lässt sich randlos im Vollbild nutzen. Geprüft wurden 660 × 600 (schmal/hoch),
+lässt sich randlos im Vollbild nutzen. Auf kleineren oder stark skalierten Bildschirmen
+startet es automatisch kleiner (Bildschirmgröße minus Rand, mindestens 620 × 520),
+damit Fensterrahmen und Taskleiste Platz haben. Geprüft wurden 660 × 600 (schmal/hoch),
 920 × 1000, 1180 × 820, 1500 × 660 (breit) und 1920 × 1200 (Vollbild): In allen
 Größen bleibt das Layout ohne horizontales Scrollen nutzbar. Die Oberfläche ist auf
 Deutsch, die Fenstergröße wird nicht gespeichert.
@@ -165,7 +167,9 @@ ihr Hash sind nicht im Repository.
 ### Mit der fertigen Exe geprüft
 
 - **Start mit Datei-Argument:** `wii_gf_21454.bin` wird geladen und automatisch
-  umgewandelt (79/79 Level, 8,42 h, Ausgabe `1f4b7ba4…f809`).
+  umgewandelt (79/79 Level, 8,42 h, Ausgabe `1f4b7ba4…f809`). Mit der Release-Exe
+  zusätzlich `wii_gf_21351.bin` (79/79 Level, 8,05 h, Ausgabe `41042ce9…f4e4`) und
+  `wii_gf_21454.bin` geprüft.
 - **Jonez33 PAL 100 %:** `data.bin` wird geladen (79 Level, 7,49 h, 371 Teile,
   54 KONG, 72 Alles, 81/81 Extras, Ausgabe `d34a9998…3a44`).
 - **Teil-Save:** `wii_usa_world1_data.bin` wird geladen (8 Level, 4,53 h,
@@ -173,14 +177,20 @@ ihr Hash sind nicht im Repository.
 - **Nativer Öffnen-Dialog:** „Wii-Save auswählen“ öffnet sich; eine gewählte
   Switch-HD-Datei wird mit „Die Datei ist schon ein Switch-HD-Save.“ abgelehnt.
 - **3DS-Datei als Eingabe:** wird mit „Unbekannte Datei (8960 Byte) …“ abgelehnt.
-- **Nativer Speichern-Dialog:** Klick auf „slot_0.dat speichern“, Dateiname
-  `out_from_exe.dat` bestätigt → 7.603 Byte, SHA-256
-  `1f4b7ba48edb04f9f42f82547d9d11eddcb9c5cb7fce1d664c1741dfcd55f809`
-  (identisch mit der Referenzausgabe); die App zeigt Pfad, Hash und „Ordner öffnen“.
+- **Nativer Speichern-Dialog:** Klick auf „slot_0.dat speichern“, gespeichert nach
+  `C:\Users\Public\Documents\DKCR-Slot_0.dat` (Testdatei danach gelöscht) → 7.603 Byte,
+  SHA-256 `1f4b7ba48edb04f9f42f82547d9d11eddcb9c5cb7fce1d664c1741dfcd55f809`
+  (identisch mit der Referenzausgabe); die App zeigt Pfad und Hash, der Button
+  „Ordner öffnen“ wird eingeblendet. Der Screenshot oben zeigt diesen Lauf.
+- **Tastenkürzel:** `Strg+O` öffnet den Dialog „Wii-Save auswählen“, `Strg+S` öffnet
+  „slot_0.dat speichern“ (beide mit „Abbrechen“ geschlossen).
 - **Vollbild:** `F11` → randloses Vollbild 1920 × 1200, Button wechselt auf
   „Fenster“; `Esc` → zurück auf 1180 × 820, zentriert.
 - **Größen:** 920 × 1000, 1500 × 660 und 660 × 600 per `MoveWindow` gesetzt; kein
   horizontales Scrollen, Bedienelemente bleiben sichtbar.
+- **Startgröße:** Unit-Tests (`cargo test --release`) für 1920 × 1200 (bleibt
+  1180 × 820), 1366 × 768 (1180 × 628), 1280 × 720 logisch / 150 % auf 1080p
+  (1180 × 580) und Minimum 620 × 520; 4 Tests bestanden.
 
 ### Was nicht getestet wurde
 
@@ -191,6 +201,12 @@ ihr Hash sind nicht im Repository.
   der Teil-Save lädt und zeigt „4-5 29%“, die Weltkarte startet bei 1-1. Das Spiel
   schreibt beim Laden selbst einige Felder neu, danach weichen 0 Level von der
   Umwandlung ab. Details im alten Abschnitt [Getestet / nicht getestet](#alter-teststand).
+- **Kleine Bildschirme / hohe Skalierung:** Die Startgröße ist per Unit-Test
+  abgesichert, die App lief aber nicht auf einem echten 768p-Display oder mit
+  150 % Windows-Skalierung.
+- **Nicht separat ausgelöst:** natives Drag & Drop ins Fenster, der Button
+  „Ordner öffnen“ und der GitHub-Button. Der Code ist vorhanden, diese Wege wurden
+  in der Exe aber nicht real durchgeklickt.
 - **Echtes Handy:** Die Offline-HTML wurde nur in Edge in Handy- und Desktop-Größe
   getestet, nicht auf einem echten Smartphone.
 - **Andere Systeme:** Es gibt nur einen Windows-Build; macOS/Linux wurden nicht
@@ -208,6 +224,9 @@ py -3 dkcr_save.py selftest
 
 `verify_public_saves.mjs` wandelt jede Datei mit dem JavaScript-Kern (wie in der App)
 und mit `dkcr_save.py` um und meldet nur dann `OK`, wenn beide Ausgaben bytegleich sind.
+`dkcr_save.py selftest` braucht die Beispiel-Saves in `samples/` (nicht im Repository:
+`3ds_200`, `3ds_jksv`, `hd200`, `hd300`, `wii_gf_21454.bin`, `wii_21329_save.bin`).
+Fehlen sie, bricht der Test mit Exit-Code 2 und einer Liste der fehlenden Dateien ab.
 
 ## Sicherheit
 
@@ -241,8 +260,8 @@ Hinweise für Nutzer und für mich als Betreiber stehen in **[SECURITY.md](SECUR
   keine Referenzdateien und keine Build-Artefakte (siehe `.gitignore`).
 - Zugangs-Token, Passwörter und lokale Pfade stehen nicht im Code oder in den Docs.
 - Abhängigkeiten: 359 crates.io-Pakete in `Cargo.lock`, per OSV abgefragt. Ergebnis:
-  keine bekannte Sicherheitslücke; ein Hinweis auf ein nicht gepflegtes Paket
-  (`ttf-parser` über `winit`/`sctk-adwaita`, nur für Linux-Wayland, wird unter
+  0 bekannte Sicherheitslücken, 1 informativer Eintrag zu einem nicht mehr gepflegten
+  Paket (`ttf-parser` über `winit`/`sctk-adwaita`, nur für Linux-Wayland, wird unter
   Windows nicht kompiliert). Details in [SECURITY.md](SECURITY.md).
 - Releases werden lokal aus dem Quellcode gebaut, mit Windows Defender gescannt und
   mit `SHA256SUMS.txt` veröffentlicht.
@@ -266,7 +285,8 @@ vorher ein Backup machen und die Ergebnisse selbst prüfen.
   `app/web/fonts/OFL-*.txt`.
 - **Fan-Projekt:** kostenlos, kein Verkauf, keine Werbung, keine Verbindung zu
   Nintendo. „Donkey Kong Country Returns“ ist ein Markenzeichen von Nintendo.
-- **Lizenz:** MIT, siehe [LICENSE](LICENSE). Im Repository sind keine Spiel-Dateien
+- **Lizenz:** MIT, siehe [LICENSE](LICENSE); Hinweise zu Fan-Projekt, Schriften und
+  KI stehen in [NOTICE.md](NOTICE.md). Im Repository sind keine Spiel-Dateien
   (ROMs, Saves, Spielgrafiken) enthalten. Die Umwandlung arbeitet nur mit den
   Dateien, die du selbst auswählst.
 - **Wii `data.bin`:** Die Entschlüsselung nutzt den öffentlichen Wii-SD-Schlüssel
@@ -407,8 +427,8 @@ Release-Paket (Exe, ZIP, `SHA256SUMS.txt`) in `dist/` bauen – in Git Bash:
 tools/build_release.sh
 ```
 
-Das Skript baut die Release-Exe, packt Exe + README + LICENSE + SECURITY.md +
-Screenshots in `dist/DKCR-Save-Konverter-v1.0.0-win64.zip` und schreibt
+Das Skript baut die Release-Exe, packt Exe + README + LICENSE + NOTICE.md +
+SECURITY.md + Screenshots in `dist/DKCR-Save-Konverter-v1.0.0-win64.zip` und schreibt
 `dist/SHA256SUMS.txt`. Voraussetzungen: `cargo`, `sha256sum` und `zip` oder Python 3.
 
 ### Python-Konverter und HTML
@@ -446,6 +466,7 @@ Ausgabe ist `slot_0.dat` (HD v2, 7.603 Byte). Die Logik entspricht
 - `templates/`: HD-Vorlagen (frisch, 200 %, 300 %)
 - `tools/verify_public_saves.mjs`: Test gegen eigene/öffentliche Saves (JS = Python)
 - `tools/build_release.sh`: Release-Paket bauen
+- `NOTICE.md`: Hinweise zu Fan-Projekt, Schriften und KI
 - `docs/screenshots/`: Screenshots der App
 - `.gitignore`: hält `samples/`, `output/`, `reference/`, `app/target/`, `dist/` und
   Analyse-Skripte aus dem Repository

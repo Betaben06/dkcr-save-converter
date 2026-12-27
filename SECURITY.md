@@ -120,10 +120,11 @@ Schäden an Switch-/Spielkonsolen-Daten durch falsche Handhabung.
 **Prüfungen vor einem Release**
 
 - Quellcode lesen und `cargo build --release` ohne Warnungen bauen.
-- Tests: `py -3 dkcr_save.py selftest`; `node tools/verify_public_saves.mjs` mit
-  öffentlichen Saves (JS- und Python-Ausgabe müssen bytegleich sein); App mit
-  Datei-Argument, Öffnen-Dialog, Speichern-Dialog, Fehlerfällen (HD-/3DS-Datei),
-  Vollbild und mehreren Fenstergrößen prüfen.
+- Tests: `cargo test --release` (Startgröße); `py -3 dkcr_save.py selftest` (braucht
+  die Beispiel-Saves in `samples/`, die nicht im Repository sind – ohne sie Exit-Code 2);
+  `node tools/verify_public_saves.mjs` mit öffentlichen Saves (JS- und Python-Ausgabe
+  müssen bytegleich sein); App mit Datei-Argument, Öffnen-Dialog, Speichern-Dialog,
+  Tastenkürzeln, Fehlerfällen (HD-/3DS-Datei), Vollbild und mehreren Fenstergrößen prüfen.
 - Abhängigkeiten: `Cargo.lock` gegen OSV prüfen (siehe Ergebnis unten).
 - Release-Exe mit Windows Defender scannen (siehe Ergebnis unten).
 - Release-Assets mit `SHA256SUMS.txt` veröffentlichen; die Exe bleibt unverändert
@@ -132,9 +133,9 @@ Schäden an Switch-/Spielkonsolen-Daten durch falsche Handhabung.
 **Abhängigkeiten (OSV, 27.12.2026)**
 
 - 359 crates.io-Pakete aus `Cargo.lock` per OSV-API abgefragt.
-- Ergebnis: **keine bekannten Sicherheitslücken** (0 Treffer mit Schweregrad/Patches).
-- Ein informativer Hinweis: **RUSTSEC-2026-0192** – `ttf-parser` 0.25.1 ist nicht
-  mehr gepflegt („unmaintained“, keine bekannte Lücke). Der Pfad ist
+- Ergebnis: **0 bekannte Sicherheitslücken**, aber **1 informativer Eintrag**
+  (unmaintained, kein Schweregrad, kein Patch nötig): **RUSTSEC-2026-0192** –
+  `ttf-parser` 0.25.1 ist nicht mehr gepflegt („unmaintained“, keine bekannte Lücke). Der Pfad ist
   `winit 0.30.13 → sctk-adwaita 0.10.1 → ab_glyph 0.2.33 → owned_ttf_parser 0.25.3
   → ttf-parser 0.25.1` und wird nur für Linux/Wayland gebraucht; im Windows-Build
   wird das Paket nicht kompiliert (`cargo tree -i ttf-parser` unter Windows: leer).

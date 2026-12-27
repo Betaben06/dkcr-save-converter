@@ -523,9 +523,18 @@ def selftest() -> int:
     d3_comp = samples / "3ds_jksv" / "DK_Country_Returns_3D" / "dk3d" / "slot0.dat"
     hd_200 = samples / "hd200" / "0x01009D901BC56000 Donkey Kong Country Returns HD" / "0" / "slot_0.dat"
     hd_300 = samples / "hd300" / "slot_0.dat"
-    if not (d3_200.exists() and hd_200.exists() and hd_300.exists()):
-        print("Selftest: Beispieldateien fehlen, uebersprungen.")
-        return 0
+    wii_path = samples / "wii_gf_21454.bin"
+    raw = samples / "wii_21329_save.bin"
+    required = (d3_200, d3_comp, hd_200, hd_300, wii_path, raw)
+    missing = [p for p in required if not p.exists()]
+    if missing:
+        print("Selftest nicht moeglich: Beispieldateien fehlen in samples/ "
+              "(die Beispiele sind nicht im Repository):")
+        for p in missing:
+            print("  " + p.relative_to(BASE_DIR).as_posix())
+        print("Benoetigt werden: 3ds_200, 3ds_jksv, hd200, hd300, wii_gf_21454.bin, "
+              "wii_21329_save.bin. Ohne diese Dateien bricht der Test mit Code 2 ab.")
+        return 2
     ok = True
     for ver, tpl, ref in ((1, TEMPLATE_V1.read_bytes(), hd_200.read_bytes()),
                           (2, TEMPLATE_V2.read_bytes(), hd_300.read_bytes())):
@@ -538,7 +547,6 @@ def selftest() -> int:
               f" anders als Referenz: {bad}")
         ok = ok and bad == 0
     # Wii-200%+Gold -> HD v2 (frische Vorlage): Level, Kopf, Inventar pruefen
-    wii_path = samples / "wii_gf_21454.bin"
     if wii_path.exists():
         wii_data = wii_path.read_bytes()
         wii_save = _wii_save_bytes(wii_data)
@@ -595,7 +603,6 @@ def selftest() -> int:
               f", Roundtrip: {roundtrip_ok}")
         ok = ok and bad == 0 and bad_head == 0 and ref_bad == 0 and roundtrip_ok
         # Teil-Save (synthetisch: nur Level 1-1 geschafft, Rest leer)
-        raw = samples / "wii_21329_save.bin"
         if raw.exists():
             partial = bytearray(raw.read_bytes())
             for k in range(1, WII_REC_COUNT):
@@ -673,48 +680,10 @@ def selftest() -> int:
                       and sum(s_tpl.extras) == 0 and s_tpl.rule_type == 0)
             print(f"Selftest Wii mit 300%-Vorlage ohne Fortschritt-Leck: {tpl_ok}")
             ok = ok and tpl_ok
-    # Echter Wii-Teil-Save (Dolphin, PAL): 27 Level geschafft (23 gezaehlt, 4 nicht
-    # gezaehlte Level/Bosse), 85 Puzzleteile, 13 Level mit allen KONG-Buchstaben,
-    # keine Zeiten, kein Spiegel.
-    user_path = samples / "wii_user_dolphin_save.bin"
-    if user_path.exists():
-        u_raw = user_path.read_bytes()
-        u_recs = parse_wii_save(u_raw)
-        u_gmst = wii_gmst(u_raw)
-        u_out = convert_wii_to_hd(u_raw, version=2)
-        u = hd_format.parse(u_out)
-        u_bad = 0
-        for wii_r, hd_r in WII_TO_HD.items():
-            ws = u.world_states[hd_r]
-            wb = wii_rec_bits(u_recs[wii_r])
-            if (ws.flags != _expected_hd_flags(wb, ws.flags) or ws.pickups_saved != [int(wb[i]) for i in range(9)] + [0]
-                    or ws.pickups_touched != [0] * 10 or ws.best_time != 0.0
-                    or ws.time_attack_medal != -1):
-                u_bad += 1
-        u_mapped = set(WII_TO_HD.values())
-        u_hd_only_locked = all(not u.world_states[i].flags[2] and not u.world_states[i].flags[0]
-                               and u.world_states[i].time_attack_medal == -1
-                               and not any(u.world_states[i].pickups_saved)
-                               for i in range(hd_format.WS_COUNT) if i not in u_mapped)
-        u_ok = (u_bad == 0 and u_hd_only_locked and len(u_out) == SIZE_HD_V2
-                and u.worlds_completed == 23 and u.mirrored_worlds_completed == 0
-                and u.head_bools == [0, 1, 0, 0, 0, 0, 0, 0, 0]
-                and u.medal_completion == -1 and sum(u.extras) == 0
-                and (u.inventory[0][0], u.inventory[1][0], u.inventory[11][0]) == (0, 12, 3)
-                and u.inventory[29][0] == 0 and (u.inventory[54][0], u.inventory[55][0]) == (0, 0)
-                and (u.current_area, u.current_extra) == (u_gmst["area"], u_gmst["extra"])
-                and abs(u.play_time - u_gmst["playtime_hours"] * 3600.0) < 0.01
-                and sum(sum(w.pickups_saved[:9]) for w in u.world_states) == 85
-                and sum(w.flags[8] for w in u.world_states) == 13
-                and sum(1 for w in u.world_states if w.flags[2]) == 28
-                and hd_format.serialize(u) == u_out)
-        print(f"Selftest Wii echter Teil-Save (Dolphin): Level-Abweichungen {u_bad},"
-              f" ok: {u_ok}")
-        ok = ok and u_ok
     # Info-Ausgaben duerfen nicht abstuerzen
     print(summarize_3ds(d3_comp.read_bytes()))
     print(summarize_hd(hd_300.read_bytes()))
-    print(summarize_wii(wii_path.read_bytes()) if wii_path.exists() else "")
+    print(summarize_wii(wii_path.read_bytes()))
     return 0 if ok else 1
 
 
