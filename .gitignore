@@ -1,0 +1,15 @@
+# Lokale Testdaten, Ausgaben und Build-Artefakte bleiben aus dem Repository
+/samples/
+/output/
+/reference/
+/dist/
+/app/target/
+/slot_0_from_3ds_v*.dat
+__pycache__/
+*.pyc
+*.log
+
+# Analyse-Skripte bleiben lokal; nur diese beiden Tools werden veröffentlicht
+/tools/*
+!/tools/build_release.sh
+!/tools/verify_public_saves.mjs

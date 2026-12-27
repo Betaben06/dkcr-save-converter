@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" role="img" aria-label="Fass mit rotem Halstuch und Bananenblättern">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#1f603c"/>
+      <stop offset="0.55" stop-color="#0f3824"/>
+      <stop offset="1" stop-color="#071d12"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="0.5" cy="0.38" r="0.62">
+      <stop offset="0" stop-color="#ffd23f" stop-opacity="0.4"/>
+      <stop offset="0.6" stop-color="#ffd23f" stop-opacity="0.08"/>
+      <stop offset="1" stop-color="#ffd23f" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="wood" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#5a3014"/>
+      <stop offset="0.28" stop-color="#c07a3a"/>
+      <stop offset="0.5" stop-color="#e09a54"/>
+      <stop offset="0.74" stop-color="#a55c25"/>
+      <stop offset="1" stop-color="#52290f"/>
+    </linearGradient>
+    <linearGradient id="leaf" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#9ada54"/>
+      <stop offset="1" stop-color="#2b8743"/>
+    </linearGradient>
+    <linearGradient id="tie" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ff5260"/>
+      <stop offset="1" stop-color="#b01220"/>
+    </linearGradient>
+  </defs>
+  <rect x="4" y="4" width="248" height="248" rx="54" fill="url(#bg)"/>
+  <rect x="4" y="4" width="248" height="248" rx="54" fill="url(#glow)"/>
+  <rect x="11" y="11" width="234" height="234" rx="48" fill="none" stroke="#ffd23f" stroke-width="7"/>
+  <!-- Blätter -->
+  <g transform="translate(128 132)">
+    <path d="M-8 2 C-42 -28 -86 -32 -118 -10 C-90 22 -46 28 -8 2 Z" fill="url(#leaf)" stroke="#2b1808" stroke-width="7" stroke-linejoin="round"/>
+    <path d="M8 2 C42 -28 86 -32 118 -10 C90 22 46 28 8 2 Z" fill="url(#leaf)" stroke="#2b1808" stroke-width="7" stroke-linejoin="round"/>
+    <path d="M-24 -2 C-52 -15 -80 -18 -102 -10 M24 -2 C52 -15 80 -18 102 -10" fill="none" stroke="#2b6f37" stroke-width="4" stroke-linecap="round" opacity="0.65"/>
+    <path d="M-10 22 C-36 2 -64 -2 -91 8 C-66 31 -34 34 -10 22 Z" fill="#3b9a46" stroke="#2b1808" stroke-width="6" stroke-linejoin="round"/>
+    <path d="M10 22 C36 2 64 -2 91 8 C66 31 34 34 10 22 Z" fill="#3b9a46" stroke="#2b1808" stroke-width="6" stroke-linejoin="round"/>
+  </g>
+  <!-- Fass -->
+  <g transform="translate(128 138)">
+    <path d="M-72 -58 C-92 -10 -94 48 -62 94 L62 94 C94 48 92 -10 72 -58 Z" fill="url(#wood)" stroke="#2a1508" stroke-width="9" stroke-linejoin="round"/>
+    <g fill="none" stroke="#2a1508" stroke-width="6" opacity="0.55">
+      <path d="M-40 -64 C-56 -10 -56 48 -32 96"/>
+      <path d="M0 -66 V98"/>
+      <path d="M40 -64 C56 -10 56 48 32 96"/>
+    </g>
+    <path d="M-84 -24 C-30 2 30 2 84 -24 L88 0 C30 28 -30 28 -88 0 Z" fill="#3d484f" stroke="#1b2228" stroke-width="7"/>
+    <path d="M-86 56 C-30 82 30 82 86 56 L82 82 C30 108 -30 108 -82 82 Z" fill="#3d484f" stroke="#1b2228" stroke-width="7"/>
+    <ellipse cx="0" cy="-58" rx="72" ry="24" fill="#8a4d20" stroke="#2a1508" stroke-width="8"/>
+    <ellipse cx="0" cy="-57" rx="52" ry="14" fill="#3a1d0c"/>
+    <!-- Rotes Halstuch -->
+    <path d="M-89 18 C-32 44 32 44 89 18 L90 44 C32 70 -32 70 -90 44 Z" fill="url(#tie)" stroke="#6e0c15" stroke-width="7"/>
+    <path d="M-30 56 C-40 78 -48 96 -54 112 L-28 104 C-24 86 -18 70 -12 58 Z" fill="url(#tie)" stroke="#6e0c15" stroke-width="7" stroke-linejoin="round"/>
+    <path d="M14 58 C22 78 30 94 42 108 L52 92 C42 80 34 70 28 54 Z" fill="url(#tie)" stroke="#6e0c15" stroke-width="7" stroke-linejoin="round"/>
+    <path d="M-22 42 C-10 34 10 34 22 42 L28 62 C14 72 -14 72 -28 62 Z" fill="#f03544" stroke="#6e0c15" stroke-width="7" stroke-linejoin="round"/>
+    <path d="M-10 48 C-4 45 4 45 10 48" fill="none" stroke="#ffb0b5" stroke-width="4" stroke-linecap="round" opacity="0.8"/>
+  </g>
+  <g fill="#ffe27a">
+    <path d="M52 46 l4 9 9 4 -9 4 -4 9 -4 -9 -9 -4 9 -4z"/>
+    <path d="M202 110 l3 7 7 3 -7 3 -3 7 -3 -7 -7 -3 7 -3z" opacity="0.8"/>
+  </g>
+</svg>

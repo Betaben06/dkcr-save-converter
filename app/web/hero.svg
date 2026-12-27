@@ -1,0 +1,293 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 640" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Dschungel mit Tempel und Holzfässern">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#06231a"/>
+      <stop offset="0.34" stop-color="#0d4332"/>
+      <stop offset="0.62" stop-color="#256f4b"/>
+      <stop offset="1" stop-color="#092417"/>
+    </linearGradient>
+    <radialGradient id="sunGlow" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#ffe88f" stop-opacity="0.85"/>
+      <stop offset="0.28" stop-color="#ffd23f" stop-opacity="0.42"/>
+      <stop offset="0.62" stop-color="#f6b93b" stop-opacity="0.14"/>
+      <stop offset="1" stop-color="#f6b93b" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="stone" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#2b5c49"/>
+      <stop offset="1" stop-color="#102f24"/>
+    </linearGradient>
+    <linearGradient id="barrelBody" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#5a3216"/>
+      <stop offset="0.2" stop-color="#a8632c"/>
+      <stop offset="0.42" stop-color="#d08a47"/>
+      <stop offset="0.62" stop-color="#a35a25"/>
+      <stop offset="0.86" stop-color="#703a17"/>
+      <stop offset="1" stop-color="#44230d"/>
+    </linearGradient>
+    <linearGradient id="barrelSmall" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#4a2810"/>
+      <stop offset="0.3" stop-color="#a25a25"/>
+      <stop offset="0.55" stop-color="#c27a3a"/>
+      <stop offset="1" stop-color="#4f2a11"/>
+    </linearGradient>
+    <linearGradient id="iron" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#64707a"/>
+      <stop offset="0.42" stop-color="#39434b"/>
+      <stop offset="1" stop-color="#1b2228"/>
+    </linearGradient>
+    <linearGradient id="tie" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ff4b57"/>
+      <stop offset="0.55" stop-color="#d81e2c"/>
+      <stop offset="1" stop-color="#99111e"/>
+    </linearGradient>
+    <linearGradient id="leafLight" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#7cc84b"/>
+      <stop offset="1" stop-color="#237039"/>
+    </linearGradient>
+    <linearGradient id="leafMid" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#3f9b45"/>
+      <stop offset="1" stop-color="#124a2e"/>
+    </linearGradient>
+    <linearGradient id="leafDark" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#1d5c35"/>
+      <stop offset="1" stop-color="#0a2a1a"/>
+    </linearGradient>
+    <linearGradient id="door" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#fff0a8"/>
+      <stop offset="1" stop-color="#f2a51d"/>
+    </linearGradient>
+    <clipPath id="barrelClip">
+      <path d="M42 398 C20 460 14 555 58 645 L242 645 C286 555 280 460 258 398 Z"/>
+    </clipPath>
+    <clipPath id="smallBarrelClip">
+      <path d="M0 22 C-13 58 -16 112 8 164 L102 164 C126 112 123 58 110 22 Z"/>
+    </clipPath>
+  </defs>
+
+  <!-- Himmel und Sonne -->
+  <rect width="1200" height="640" fill="url(#sky)"/>
+  <circle cx="1045" cy="132" r="250" fill="url(#sunGlow)"/>
+  <g fill="#ffe27a" opacity="0.085">
+    <path d="M1045 132 L330 640 L500 640 Z"/>
+    <path d="M1045 132 L690 640 L820 640 Z"/>
+    <path d="M1045 132 L1090 640 L1220 640 Z"/>
+    <path d="M1045 132 L1210 430 L1210 320 Z"/>
+    <path d="M1045 132 L-10 340 L-10 450 Z"/>
+  </g>
+  <circle cx="1045" cy="132" r="56" fill="#ffe88f" opacity="0.95"/>
+  <circle cx="1045" cy="132" r="56" fill="none" stroke="#fff4bd" stroke-opacity="0.6" stroke-width="2"/>
+  <circle cx="1045" cy="132" r="88" fill="none" stroke="#ffe88f" stroke-opacity="0.2" stroke-width="2"/>
+
+  <!-- Ferne Berge und Dunst -->
+  <path d="M0 462 C90 410 160 420 250 386 C340 352 402 392 492 364 C590 334 662 382 760 340 C844 304 918 328 1008 286 C1086 250 1148 268 1200 248 L1200 640 L0 640 Z" fill="#123e30" opacity="0.9"/>
+  <path d="M0 500 C116 452 196 474 304 438 C420 400 512 448 626 420 C724 396 808 434 916 404 C1010 378 1110 406 1200 380 L1200 640 L0 640 Z" fill="#0e3226" opacity="0.92"/>
+  <ellipse cx="760" cy="436" rx="430" ry="44" fill="#bfe2b8" opacity="0.11"/>
+  <ellipse cx="380" cy="486" rx="380" ry="36" fill="#c9ecd0" opacity="0.09"/>
+
+  <!-- Tempel rechts -->
+  <g transform="translate(318 32) scale(0.67)">
+    <ellipse cx="1062" cy="518" rx="118" ry="100" fill="#ffd23f" opacity="0.13"/>
+    <path d="M913 548 h298 v78 H913 Z" fill="url(#stone)"/>
+    <path d="M940 504 h244 v46 H940 Z" fill="url(#stone)"/>
+    <path d="M964 462 h196 v44 H964 Z" fill="url(#stone)"/>
+    <path d="M988 422 h148 v42 H988 Z" fill="url(#stone)"/>
+    <path d="M1010 386 h104 v38 H1010 Z" fill="url(#stone)"/>
+    <path d="M1030 354 h64 v34 H1030 Z" fill="url(#stone)"/>
+    <path d="M1042 332 h40 v24 H1042 Z" fill="#275645"/>
+    <g fill="none" stroke="#0a261d" stroke-width="3" opacity="0.55">
+      <path d="M913 566 h298M940 522 h244M964 480 h196M988 440 h148M1010 404 h104"/>
+    </g>
+    <g fill="#3d735c" opacity="0.42">
+      <path d="M932 512 h26 l8 10 h-34 zM1120 548 h42 l10 12 h-52 zM980 462 h22 l6 8 h-28 zM1108 424 h32 l-6 12 h-26 z"/>
+    </g>
+    <!-- Treppe -->
+    <g fill="#3f7460">
+      <rect x="1034" y="514" width="58" height="8" rx="2"/>
+      <rect x="1038" y="526" width="50" height="8" rx="2"/>
+      <rect x="1042" y="538" width="42" height="8" rx="2"/>
+      <rect x="1046" y="550" width="34" height="8" rx="2"/>
+      <rect x="1046" y="562" width="34" height="8" rx="2"/>
+      <rect x="1042" y="574" width="42" height="8" rx="2"/>
+      <rect x="1038" y="586" width="50" height="8" rx="2"/>
+      <rect x="1034" y="598" width="58" height="8" rx="2"/>
+    </g>
+    <rect x="1044" y="584" width="38" height="48" fill="#0b241b" opacity="0.55"/>
+    <circle cx="1063" cy="510" r="30" fill="url(#door)" opacity="0.55"/>
+    <path d="M1048 544 V506 C1048 490 1078 490 1078 506 V544 Z" fill="url(#door)"/>
+    <path d="M1055 544 V508 C1055 499 1071 499 1071 508 V544 Z" fill="#fff6c2" opacity="0.8"/>
+    <!-- Ranken -->
+    <g fill="none" stroke="#2e7a3f" stroke-width="4" stroke-linecap="round" opacity="0.85">
+      <path d="M1006 390 C1000 420 1012 440 1000 472 C994 494 1002 510 996 530"/>
+      <path d="M1116 460 C1124 492 1112 512 1122 540 C1128 558 1120 576 1128 598"/>
+      <path d="M958 506 C950 524 960 538 952 556"/>
+    </g>
+    <g fill="#4da447" opacity="0.9">
+      <ellipse cx="1013" cy="430" rx="9" ry="4" transform="rotate(30 1013 430)"/>
+      <ellipse cx="994" cy="468" rx="9" ry="4" transform="rotate(-28 994 468)"/>
+      <ellipse cx="1110" cy="494" rx="9" ry="4" transform="rotate(30 1110 494)"/>
+      <ellipse cx="1120" cy="534" rx="9" ry="4" transform="rotate(-28 1120 534)"/>
+      <ellipse cx="952" cy="528" rx="8" ry="4" transform="rotate(32 952 528)"/>
+    </g>
+  </g>
+
+  <!-- Mittlere Dschungelschicht -->
+  <g fill="#0c2f20" opacity="0.92">
+    <path d="M0 640 V420 C34 388 62 398 82 430 C100 386 144 372 170 412 C186 376 228 370 252 404 C282 372 322 386 336 426 C370 404 410 420 420 456 C456 436 494 454 502 492 C540 474 574 500 578 540 L600 640 Z"/>
+    <path d="M1200 640 V410 C1162 380 1128 398 1112 430 C1092 382 1044 378 1024 420 C1002 384 956 390 938 428 C904 402 866 420 854 462 C820 444 790 466 784 504 L760 640 Z"/>
+  </g>
+  <g fill="#134a2c" opacity="0.85">
+    <path d="M0 640 V480 C40 452 82 470 100 502 C128 470 172 482 184 520 C216 500 250 520 256 556 L280 640 Z"/>
+    <path d="M1200 640 V470 C1158 448 1118 468 1102 504 C1070 472 1026 488 1014 526 C986 506 956 526 948 562 L930 640 Z"/>
+  </g>
+
+  <!-- Große Blätter links oben -->
+  <g transform="translate(-18 175) rotate(18)">
+    <path d="M0 0 C48 -56 132 -72 220 -38 C160 -4 78 22 0 0 Z" fill="url(#leafMid)"/>
+    <path d="M8 -2 C70 -32 140 -42 200 -34" fill="none" stroke="#9bdc6d" stroke-width="3" opacity="0.45"/>
+  </g>
+  <g transform="translate(-30 300) rotate(34)">
+    <path d="M0 0 C44 -48 116 -62 190 -34 C140 -4 70 18 0 0 Z" fill="url(#leafDark)"/>
+    <path d="M8 -2 C62 -28 118 -36 172 -30" fill="none" stroke="#69b95d" stroke-width="2.5" opacity="0.35"/>
+  </g>
+  <g transform="translate(28 105) rotate(-28)">
+    <path d="M0 0 C34 -52 102 -78 178 -62 C138 -22 66 12 0 0 Z" fill="url(#leafMid)"/>
+    <path d="M8 -3 C50 -28 100 -44 156 -54" fill="none" stroke="#b3e57e" stroke-width="2.5" opacity="0.4"/>
+  </g>
+  <g transform="translate(122 22) rotate(-62)">
+    <path d="M0 0 C30 -40 86 -60 150 -48 C118 -16 56 10 0 0 Z" fill="url(#leafDark)"/>
+  </g>
+  <g fill="none" stroke="#2b7a41" stroke-width="5" stroke-linecap="round">
+    <path d="M70 640 C74 560 64 490 34 430"/>
+    <path d="M112 640 C120 570 140 510 188 466"/>
+  </g>
+
+  <!-- Kleines Fass hinten rechts -->
+  <g transform="translate(242 452) rotate(7)">
+    <path d="M0 22 C-13 58 -16 112 8 164 L102 164 C126 112 123 58 110 22 Z" fill="url(#barrelSmall)" stroke="#2a1508" stroke-width="4"/>
+    <g clip-path="url(#smallBarrelClip)" fill="none" stroke="#321909" stroke-width="3" opacity="0.55">
+      <path d="M24 18 C14 66 14 118 32 168"/>
+      <path d="M54 18 C50 66 50 118 54 168"/>
+      <path d="M84 18 C94 66 94 118 78 168"/>
+    </g>
+    <path d="M-7 52 C28 66 80 66 117 52 L120 68 C80 84 28 84 -10 68 Z" fill="url(#iron)" stroke="#14191e" stroke-width="2"/>
+    <path d="M-10 122 C28 138 82 138 119 122 L115 140 C82 156 28 156 -6 140 Z" fill="url(#iron)" stroke="#14191e" stroke-width="2"/>
+    <ellipse cx="55" cy="22" rx="55" ry="17" fill="#4b2912" stroke="#2a1508" stroke-width="3.5"/>
+    <ellipse cx="55" cy="23" rx="43" ry="11" fill="#2a160a"/>
+    <path d="M24 26 C38 20 72 20 86 26" fill="none" stroke="#7a431d" stroke-width="2.5" opacity="0.6"/>
+  </g>
+
+  <!-- Hauptfass links -->
+  <g>
+    <ellipse cx="150" cy="628" rx="140" ry="24" fill="#03100a" opacity="0.55"/>
+    <path d="M42 398 C20 460 14 555 58 645 L242 645 C286 555 280 460 258 398 Z" fill="url(#barrelBody)" stroke="#2a1508" stroke-width="5"/>
+    <g clip-path="url(#barrelClip)">
+      <path d="M78 390 C58 468 58 566 96 650" fill="none" stroke="#3b1f0b" stroke-width="4.5" opacity="0.62"/>
+      <path d="M116 390 C104 468 104 566 126 650" fill="none" stroke="#3b1f0b" stroke-width="4" opacity="0.5"/>
+      <path d="M152 390 C152 468 152 566 152 650" fill="none" stroke="#3b1f0b" stroke-width="4" opacity="0.45"/>
+      <path d="M188 390 C198 468 198 566 180 650" fill="none" stroke="#3b1f0b" stroke-width="4" opacity="0.52"/>
+      <path d="M224 390 C242 468 244 566 212 650" fill="none" stroke="#3b1f0b" stroke-width="4.5" opacity="0.62"/>
+      <path d="M58 430 C50 500 50 570 76 640" fill="none" stroke="#f1b878" stroke-width="12" opacity="0.22" stroke-linecap="round"/>
+      <path d="M244 430 C256 500 254 574 230 640" fill="none" stroke="#241006" stroke-width="18" opacity="0.25" stroke-linecap="round"/>
+    </g>
+    <!-- Eisenreifen -->
+    <path d="M36 430 C94 464 206 464 264 430 L268 455 C206 490 94 490 32 455 Z" fill="url(#iron)" stroke="#12181d" stroke-width="3"/>
+    <path d="M44 440 C98 466 202 466 256 440" fill="none" stroke="#aebbc4" stroke-width="2.5" opacity="0.5"/>
+    <g fill="#0f1418">
+      <circle cx="76" cy="451" r="4.5"/><circle cx="122" cy="460" r="4.5"/><circle cx="178" cy="460" r="4.5"/><circle cx="224" cy="451" r="4.5"/>
+    </g>
+    <g fill="#a9b6bf" opacity="0.8">
+      <circle cx="75" cy="449.5" r="1.6"/><circle cx="121" cy="458.5" r="1.6"/><circle cx="177" cy="458.5" r="1.6"/><circle cx="223" cy="449.5" r="1.6"/>
+    </g>
+    <path d="M20 548 C90 584 212 584 281 548 L274 576 C212 612 90 612 27 576 Z" fill="url(#iron)" stroke="#12181d" stroke-width="3"/>
+    <path d="M30 558 C96 588 206 588 271 558" fill="none" stroke="#aebbc4" stroke-width="2.5" opacity="0.45"/>
+    <g fill="#0f1418">
+      <circle cx="62" cy="575" r="4.5"/><circle cx="112" cy="584" r="4.5"/><circle cx="190" cy="584" r="4.5"/><circle cx="240" cy="575" r="4.5"/>
+    </g>
+    <g fill="#a9b6bf" opacity="0.8">
+      <circle cx="61" cy="573.5" r="1.6"/><circle cx="111" cy="582.5" r="1.6"/><circle cx="189" cy="582.5" r="1.6"/><circle cx="239" cy="573.5" r="1.6"/>
+    </g>
+    <!-- Rotes Halstuch -->
+    <path d="M27 487 C94 520 207 520 273 487 L277 518 C207 552 94 552 23 518 Z" fill="url(#tie)" stroke="#6c0c15" stroke-width="3.5"/>
+    <path d="M40 498 C100 524 200 524 260 498" fill="none" stroke="#ff8b92" stroke-width="3" opacity="0.5"/>
+    <path d="M143 528 C128 562 116 594 108 626 L137 614 C142 586 148 558 156 534 Z" fill="url(#tie)" stroke="#6c0c15" stroke-width="3.5" stroke-linejoin="round"/>
+    <path d="M160 530 C168 564 176 592 188 620 L204 604 C192 578 184 552 178 524 Z" fill="url(#tie)" stroke="#6c0c15" stroke-width="3.5" stroke-linejoin="round"/>
+    <path d="M134 514 C144 505 162 505 172 514 L178 534 C166 544 142 544 130 534 Z" fill="#ee3040" stroke="#6c0c15" stroke-width="4" stroke-linejoin="round"/>
+    <path d="M143 516 C150 512 158 512 164 516" fill="none" stroke="#ff9ca3" stroke-width="2.5" stroke-linecap="round" opacity="0.75"/>
+    <path d="M136 540 C130 562 122 584 116 606" fill="none" stroke="#ff9ca3" stroke-width="2.5" opacity="0.48" stroke-linecap="round"/>
+    <!-- Deckel -->
+    <ellipse cx="150" cy="398" rx="108" ry="32" fill="#4b2912" stroke="#2a1508" stroke-width="4.5"/>
+    <ellipse cx="150" cy="400" rx="89" ry="23" fill="#2a160a"/>
+    <path d="M88 398 C112 386 190 386 212 398" fill="none" stroke="#7d461e" stroke-width="4" opacity="0.65" stroke-linecap="round"/>
+    <path d="M98 406 C122 416 182 416 204 406" fill="none" stroke="#0e0703" stroke-width="5" opacity="0.6" stroke-linecap="round"/>
+    <path d="M68 390 C94 379 128 375 160 376" fill="none" stroke="#f4be83" stroke-width="3" opacity="0.45" stroke-linecap="round"/>
+  </g>
+
+  <!-- Blätter rechts unten -->
+  <g transform="translate(1210 498) rotate(196)">
+    <path d="M0 0 C44 -58 122 -78 202 -46 C150 -6 72 22 0 0 Z" fill="url(#leafMid)"/>
+    <path d="M8 -3 C64 -32 128 -46 184 -42" fill="none" stroke="#b3e57e" stroke-width="3" opacity="0.4"/>
+  </g>
+  <g transform="translate(1215 594) rotate(214)">
+    <path d="M0 0 C40 -48 110 -66 180 -40 C132 -4 64 18 0 0 Z" fill="url(#leafDark)"/>
+  </g>
+  <g transform="translate(928 562) rotate(162)">
+    <path d="M0 0 C32 -44 92 -60 152 -38 C112 -4 52 16 0 0 Z" fill="url(#leafMid)"/>
+    <path d="M8 -2 C48 -26 92 -38 136 -34" fill="none" stroke="#a6df78" stroke-width="2.5" opacity="0.38"/>
+  </g>
+  <g transform="translate(1186 300) rotate(150)">
+    <path d="M0 0 C36 -48 100 -66 166 -42 C124 -6 58 16 0 0 Z" fill="url(#leafDark)"/>
+  </g>
+
+  <!-- Dschungel unter dem Tempel rechts -->
+  <g fill="#0c3020" opacity="0.95">
+    <path d="M940 640 V520 C972 494 1008 504 1022 532 C1046 500 1088 504 1104 536 C1132 512 1174 524 1200 552 V640 Z"/>
+  </g>
+  <g transform="translate(1004 492) rotate(24)">
+    <path d="M0 0 C34 -48 104 -68 176 -44 C128 -8 62 20 0 0 Z" fill="url(#leafMid)"/>
+    <path d="M8 -3 C56 -28 110 -42 158 -40" fill="none" stroke="#b3e57e" stroke-width="3" opacity="0.4"/>
+  </g>
+  <g transform="translate(1136 424) rotate(126)">
+    <path d="M0 0 C38 -46 104 -62 172 -40 C126 -6 60 18 0 0 Z" fill="url(#leafDark)"/>
+    <path d="M8 -3 C54 -26 102 -38 148 -36" fill="none" stroke="#6dbc65" stroke-width="2.5" opacity="0.35"/>
+  </g>
+  <g transform="translate(986 580) rotate(-18)">
+    <path d="M0 0 C40 -44 104 -56 166 -34 C122 -4 62 16 0 0 Z" fill="url(#leafLight)"/>
+    <path d="M8 -2 C52 -24 98 -34 142 -32" fill="none" stroke="#1d6136" stroke-width="3" opacity="0.42"/>
+  </g>
+
+  <!-- Vordergrund und Gräser -->
+  <path d="M0 600 C110 574 204 610 318 600 C452 586 578 616 742 594 C884 574 1030 610 1200 580 L1200 640 L0 640 Z" fill="#071c12"/>
+  <g fill="#0d3520">
+    <path d="M34 640 C40 606 52 584 70 566 C64 594 64 618 72 640 Z"/>
+    <path d="M74 640 C86 606 102 590 126 578 C112 602 104 620 100 640 Z"/>
+    <path d="M302 640 C312 602 334 586 362 574 C344 598 334 620 330 640 Z"/>
+    <path d="M870 640 C878 612 894 594 916 584 C904 604 898 624 896 640 Z"/>
+    <path d="M1130 640 C1138 604 1156 586 1180 574 C1166 598 1158 620 1156 640 Z"/>
+    <path d="M1010 640 C1016 610 1030 594 1048 584 C1038 604 1034 622 1034 640 Z"/>
+  </g>
+  <g fill="#1d6a36" opacity="0.85">
+    <path d="M0 640 C10 610 26 592 48 580 C36 604 30 622 28 640 Z"/>
+    <path d="M244 640 C254 616 270 602 292 594 C278 614 272 628 270 640 Z"/>
+    <path d="M950 640 C958 618 972 606 992 598 C980 616 974 630 972 640 Z"/>
+    <path d="M1190 640 C1192 614 1198 600 1204 590 L1210 640 Z"/>
+  </g>
+
+  <!-- Glühwürmchen und Funken -->
+  <g fill="#ffe27a">
+    <g opacity="0.9"><circle cx="46" cy="150" r="10" fill="#ffd23f" opacity="0.16"/><circle cx="46" cy="150" r="3.4"/></g>
+    <g opacity="0.85"><circle cx="986" cy="300" r="9" fill="#ffd23f" opacity="0.15"/><circle cx="986" cy="300" r="3"/></g>
+    <g opacity="0.75"><circle cx="304" cy="218" r="9" fill="#ffd23f" opacity="0.15"/><circle cx="304" cy="218" r="3"/></g>
+    <g opacity="0.85"><circle cx="336" cy="338" r="8" fill="#ffd23f" opacity="0.14"/><circle cx="336" cy="338" r="2.7"/></g>
+    <g opacity="0.8"><circle cx="828" cy="150" r="9" fill="#ffd23f" opacity="0.15"/><circle cx="828" cy="150" r="3"/></g>
+    <g opacity="0.9"><circle cx="1162" cy="226" r="10" fill="#ffd23f" opacity="0.16"/><circle cx="1162" cy="226" r="3.4"/></g>
+    <g opacity="0.7"><circle cx="1118" cy="356" r="8" fill="#ffd23f" opacity="0.15"/><circle cx="1118" cy="356" r="2.6"/></g>
+    <g opacity="0.8"><circle cx="882" cy="500" r="8" fill="#ffd23f" opacity="0.14"/><circle cx="882" cy="500" r="2.6"/></g>
+    <g opacity="0.9"><circle cx="426" cy="578" r="8" fill="#ffd23f" opacity="0.14"/><circle cx="426" cy="578" r="2.6"/></g>
+    <g opacity="0.8"><circle cx="770" cy="590" r="8" fill="#ffd23f" opacity="0.14"/><circle cx="770" cy="590" r="2.6"/></g>
+  </g>
+  <g stroke="#ffe88f" stroke-width="2" stroke-linecap="round" opacity="0.55">
+    <path d="M386 112 h14 M393 105 v14"/>
+    <path d="M726 214 h12 M732 208 v12"/>
+    <path d="M1136 130 h10 M1141 125 v10"/>
+  </g>
+</svg>
